@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Campus AI Assistant</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg: #F5F7FB;
+        --panel: #ffffff;
+        --text: #1e293b;
+        --accent: #2563EB;
+        --muted: #64748b;
+        --border: #e5e7eb;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+        width: 260px;
+        background: var(--panel);
+        border-right: 1px solid var(--border);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-family: 'Syne';
+        font-size: 20px;
+        margin-bottom: 20px;
+        color: var(--accent);
+    }
+
+    .search {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        margin-bottom: 20px;
+    }
+
+    .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .nav a {
+        padding: 8px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .nav a:hover {
+        background: var(--bg);
+    }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-top: 15px;
+        margin-bottom: 6px;
+    }
+
+    .suggestion {
+        font-size: 13px;
+        padding: 8px;
+        border-radius: 6px;
+        background: var(--bg);
+        margin-top: 6px;
+        cursor: pointer;
+    }
+
+    .suggestion:hover {
+        background: #E8F0FF;
+    }
+
+    .profile {
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+    }
+
+    .linkedin-btn {
+        display: block;
+        margin-top: 8px;
+        padding: 8px;
+        background: var(--accent);
+        color: white;
+        text-align: center;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    /* Chat Panel */
+
+    .chat-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chat-header {
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+        font-weight: 600;
+    }
+
+    .chat-thread {
+        flex: 1;
+        overflow: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .message {
+        max-width: 60%;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .bot {
+        background: #E8F0FF;
+    }
+
+    .user {
+        background: var(--accent);
+        color: white;
+        align-self: flex-end;
+    }
+
+    .quick-replies {
+        padding: 10px;
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid var(--border);
+    }
+
+    .chip {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .input-bar {
+        display: flex;
+        padding: 12px;
+        border-top: 1px solid var(--border);
+        background: var(--panel);
+    }
+
+    .input-bar input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+
+    .send {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        margin-left: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* Right Panel */
+
+    .info-panel {
+        width: 220px;
+        border-left: 1px solid var(--border);
+        background: var(--panel);
+        padding: 20px;
+    }
+
+    .stat {
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- LEFT SIDEBAR -->
+
+<div class="sidebar">
+
+
+<div class="logo">Campus AI</div>
+
+<input class="search" placeholder="Search (Coming Soon)" onclick="comingSoon()" readonly>
+
+<div class="nav">
+    <a>💬 Chat</a>
+    <a onclick="comingSoon()">📚 Resources</a>
+    <a onclick="comingSoon()">📅 Timetable</a>
+    <a onclick="comingSoon()">📝 Assignments</a>
+</div>
+
+<div class="section-title">Try Asking</div>
+
+<div class="suggestion" onclick="sendQuick('Where is the library')">Where is the library?</div>
+<div class="suggestion" onclick="sendQuick('Departments in MVIT')">Departments in MVIT</div>
+<div class="suggestion" onclick="sendQuick('Attendance rule')">Attendance rule</div>
+<div class="suggestion" onclick="sendQuick('Exam cell location')">Exam cell location</div>
+
+<div class="profile">
+    <div class="section-title">About Me</div>
+
+    <b>Abhishek Govindaraj</b><br>
+    B.Tech CSE(ICB)
+
+    <a class="linkedin-btn"
+       href="https://www.linkedin.com/in/abhishek-govindaraj-40b399331/"
+       target="_blank">
+       Connect LinkedIn
+    </a>
+</div>
+
+
+</div>
+
+<!-- CHAT PANEL -->
+
+<div class="chat-panel">
+
+<div class="chat-header">
+    Campus AI Assistant 
+</div>
+
+<div class="chat-thread">
+    <div class="message bot">
+        Hello! Ask me anything about MVIT campus.
+    </div>
+</div>
+
+<div class="quick-replies">
+    <div class="chip" onclick="sendQuick('Library location')">Library</div>
+    <div class="chip" onclick="sendQuick('Hostel rules')">Hostel</div>
+    <div class="chip" onclick="sendQuick('Attendance rule')">Attendance</div>
+    <div class="chip" onclick="sendQuick('Departments in MVIT')">Departments</div>
+</div>
+
+<div class="input-bar">
+    <input placeholder="Ask something...">
+    <button class="send">Send</button>
+</div>
+
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="info-panel">
+
+
+<div class="section-title">About</div>
+Campus AI assistant helps students access campus information instantly.
+
+<div class="section-title">Live Stats</div>
+
+<div class="stat">320 Queries/day</div>
+<div class="stat">93% Accuracy</div>
+<div class="stat">12 Departments</div>
+<div class="stat">0.7s Response</div>
+
+<div class="section-title">Developer</div>
+
+Abhishek Govindaraj<br>
+Dept. of CSE(ICB)
+
+<a class="linkedin-btn"
+   href="https://www.linkedin.com/in/abhishek-govindaraj-40b399331/"
+   target="_blank">
+   View LinkedIn
+</a>
+
+
+</div>
+
+<script>
+
+const input = document.querySelector(".input-bar input");
+const sendBtn = document.querySelector(".send");
+const chatThread = document.querySelector(".chat-thread");
+
+function addMessage(text, sender) {
+
+    const message = document.createElement("div");
+
+    message.classList.add("message", sender);
+
+    message.innerText = text;
+
+    chatThread.appendChild(message);
+
+    chatThread.scrollTop = chatThread.scrollHeight;
+}
+
+async function sendMessage() {
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    addMessage(text, "user");
+
+    input.value = "";
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:5000/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text })
+        });
+
+        const data = await response.json();
+
+        let reply = data.answer;
+
+        if (data.source) {
+            reply += "\n\nSource: " + data.source;
+        }
+
+        addMessage(reply, "bot");
+
+    } catch {
+        addMessage("Server connection error", "bot");
+    }
+}
+
+sendBtn.onclick = sendMessage;
+
+input.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+
+function sendQuick(text) {
+    input.value = text;
+    sendMessage();
+}
+
+function comingSoon() {
+    alert("🚧 Feature coming soon!");
+}
+
+</script>
+
+</body>
+</html>
